@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero cannot satisfy the prime-factor count and squarefree restriction, and one and powers of a prime cannot meet the count. The modulus is therefore greater than one.",
+      "clause": "domain",
+      "conclusion": "The source asks for a formula on this full domain. The rest of the frozen target requires that formula for each modulus satisfying these premises.",
+      "definitions": "Even and Squarefree express the arithmetic parity and absence of repeated prime factors. The finite set primeFactors counts each prime divisor once.",
+      "dependencies": "Mathlib supplies natural-number parity, squarefreeness, finite prime-factor sets and natural-number cardinality. All are used directly in the hypotheses.",
+      "hypotheses": "All three restrictions occur before the implication to the extremal formula. In particular, the prime-factor count is a lower bound and permits more than three factors.",
+      "nonvacuity": "The modulus 30 equals 2 times 3 times 5, is even and squarefree, and has exactly three distinct primes. Its cofactor is 6, which is less than 10.",
+      "quantifiers": "The universal binder ranges over every natural modulus, exactly covering the positive even squarefree integers with three or more different prime factors.",
+      "scope_and_credit": "The domain is explicitly stated in the unnumbered conjecture on page 14 and in Theorem 1, equation (3), on page 4 of the 2026 article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even squarefree n with three distinct factors has an odd largest prime p at least five and an even complementary divisor d at least six. Both divisions are well-defined.",
+      "clause": "largest-prime-and-cofactor",
+      "conclusion": "The desired maximum and rational floor are required for the whole short-cofactor domain, with the same p and d used in both conjuncts.",
+      "definitions": "The helper centeredLargestPrimeFactor is n.primeFactors.sup id. On the nonempty prime-factor set this is its largest element, and natural division by that divisor equals the exact cofactor.",
+      "dependencies": "The definition uses the supremum of a nonempty finite set of natural primes and the fact that the largest prime divides n. No independent choice of d is introduced.",
+      "hypotheses": "The short-cofactor hypothesis is a strict inequality, n divided by the largest prime factor is less than twice that factor. Its direction matches page 14 exactly.",
+      "nonvacuity": "For n equal to 30 the largest prime factor is 5 and the exact cofactor is 6. Thus this premise holds with no need for an extra existence assumption.",
+      "quantifiers": "For each universally quantified modulus, the largest prime factor and the complementary factor are determined uniquely. The target introduces them through let bindings.",
+      "scope_and_credit": "The symbols specialize gpf(n) and d from Theorem 1 on page 4. The source conjecture on page 14 supplies precisely the strict threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are inclusive in the predicate, and the upper endpoint is n over two. The lower endpoint differs from minus n over two by one, as equation (2) requires.",
+      "clause": "centered-residue",
+      "conclusion": "The predicate contains exactly the source representatives in the closed centered interval whose greatest common divisor with the modulus equals one.",
+      "definitions": "Equation (2) fixes the shift m equal to minus the ceiling of n over two. For even n the Lean endpoint expression equals the integer interval from minus n over two plus one to n over two.",
+      "dependencies": "The definition uses integer inequalities, integer division by positive two, a natural-to-integer cast of n and Int.gcd. It is valid for all the stated even moduli.",
+      "hypotheses": "The evenness hypothesis makes (n + 1) divided by 2 equal to n divided by 2 in integer arithmetic. The condition x.gcd n = 1 imposes the source coprimality.",
+      "nonvacuity": "For n equal to 30, the source Example 2(ii) lists the eight valid centered representatives. In particular minus 13, minus 7 and minus 1 meet the predicate.",
+      "quantifiers": "Every term of the candidate progression must be an integer in the centered residue set. Membership imposes the two endpoints and coprimality simultaneously.",
+      "scope_and_credit": "The underlying set is the source R(n), equation (2) on page 2, and its even case is restated on page 10. The source fixes the representative interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton progression is included. The empty length is also admissible under the quantified predicate, which cannot change the greatest length because a nonempty progression exists.",
+      "clause": "progression",
+      "conclusion": "The target set of lengths ranges over all starts and all positive steps. Membership requires every term to satisfy the centered residue predicate, exactly the source containment.",
+      "definitions": "The term a plus the product i times h describes the same finite arithmetic progression as the paper, with index starting at zero in place of the source indexing from one.",
+      "dependencies": "The earlier centeredResidue definition provides membership for every index. Products of natural numbers are cast to integers before being added to the integer starting point.",
+      "hypotheses": "The condition 0 < h enforces a strictly positive step. Every positive integer step is available under this definition.",
+      "nonvacuity": "The paper exhibits the progression minus 13, minus 7, minus 1 for n equal to 30. It has start minus 13, positive step 6, and length 3.",
+      "quantifiers": "A length s is admissible exactly when there exist an integer starting point and a positive natural step such that every natural index smaller than s gives a valid term.",
+      "scope_and_credit": "Lemma 1 on page 3 specifies positive common difference, and the proof of Theorem 1 on page 10 uses the finite progression of length k. The source maximum allows all positive steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cofactor is at least six and p at least five, so the quotient floor of 2p over d is at most p over three and the natural subtractions do not clip. The strict threshold excludes the other case.",
+      "clause": "greatest-length-and-floor",
+      "conclusion": "The conjunction gives attainment, the upper bound over every positive-step progression, and equality to the rational floor of p minus 2p over d. It is the full asserted maximum.",
+      "definitions": "The integer value is represented by the natural expression p minus 1 minus the natural quotient of 2p by d. The second conjunct identifies it with the floor in the source formula.",
+      "dependencies": "IsGreatest supplies both membership and an upper bound. Natural division and the explicitly rational floor give the arithmetic identity in the integer codomain; no independent arithmetic claim is assumed.",
+      "hypotheses": "Squarefreeness makes p coprime to d and d includes an odd prime different from p as well as two. Consequently d cannot divide 2p and its positive quotient remainder makes the floor identity exact.",
+      "nonvacuity": "At the paper example n equal to 30, p is 5 and d is 6. The rational floor of 5 minus 10 over 6 equals 3, agreeing with the displayed progression.",
+      "quantifiers": "For each allowed n, IsGreatest requires the stated length to belong to the set of admissible lengths and requires every member of that set to be at most this length.",
+      "scope_and_credit": "Theorem 1, equation (3), supplies a lower bound and a weaker upper bound. Page 14 conjectures the exact equality. The fixed Trureturing result supplies the complete proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0fadef81aba6c020cf6c93f9a3692b8d9f13e2abc0fc5ba0d3e8b75c60e31254",
+  "repository": "lean4human/L4H-20261210-153729-703E-CenteredReducedResidueProgressions",
+  "reviewer_operation": "site-review-UfvkwqLN8RvxgpciBi3zSPH6eAYofHPD0TYjUNXV8HA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjecture paragraph on page 14, the definition of g(n) on page 3, the centered interval in equation (2) on page 2, the definition of the cofactor and equation (3) on page 4, and the positive common difference convention in section 2 have been checked against the frozen README and Target. The five clauses cover the universal domain, cofactor restriction, residue membership, progression quantifiers, attainment and greatest-length bound, and the exact rational floor value. Theorem 1 proves the lower bound in this domain and Example 2(ii) verifies a special instance. The fixed Trureturing theorem supplies the full remaining equality on precisely the frozen domain.",
+  "source_digest": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63",
+  "target_id": "proposition"
+}

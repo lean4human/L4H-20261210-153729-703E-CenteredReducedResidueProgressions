@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive even squarefree integer with at least three distinct prime factors.",
+      "id": "domain",
+      "lean_fragment": "∀ (n : ℕ), Even n → Squarefree n →\n    3 ≤ n.primeFactors.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be its largest prime factor and set $d=n/p$. Assume $d<2p$.",
+      "id": "largest-prime-and-cofactor",
+      "lean_fragment": "n / centeredLargestPrimeFactor n < 2 * centeredLargestPrimeFactor n →\n    let p := centeredLargestPrimeFactor n\n    let d := n / p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(n)=\\{x\\in\\mathbb{Z} : -n/2+1\\le x\\le n/2,\\ \\gcd(x,n)=1\\}.\n$$",
+      "id": "centered-residue",
+      "lean_fragment": "def centeredResidue (n : ℕ) (x : ℤ) : Prop :=\n  -((n + 1) / 2 : ℤ) + 1 ≤ x ∧\n    x ≤ -((n + 1) / 2 : ℤ) + n ∧\n    x.gcd n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The progression starts in $\\mathbb{Z}$ and has positive integer common difference.",
+      "id": "progression",
+      "lean_fragment": "def centeredProgressionLength (n s : ℕ) : Prop :=\n  ∃ a : ℤ, ∃ h : ℕ, 0 < h ∧\n    ∀ i : ℕ, i < s → centeredResidue n (a + (i * h : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the maximum length of an arithmetic progression with positive common difference contained in $R(n)$ is\n$$\n\\left\\lfloor p-\\frac{2p}{d}\\right\\rfloor .\n$$",
+      "id": "greatest-length-and-floor",
+      "lean_fragment": "    IsGreatest {s : ℕ | centeredProgressionLength n s} (p - 1 - 2 * p / d) ∧\n      ⌊(p : ℚ) - (2 * p : ℚ) / d⌋ = ((p - 1 - 2 * p / d : ℕ) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ccbe99df21ed3fb91c23937dea15e970253a253",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies an attainable maximum over all integer starting points and all positive integer common differences. It includes an exact equality between the natural quotient expression and the rational floor printed by the authors.",
+      "credit": "Chaninat Phothila, Natthakan Thoket and Narakorn Rompurk Kanasri formulated the conjecture on page 14 of Integers 26 (2026), A6, after proving the lower bound in Theorem 1 and exhibiting the n=30 case. The fixed Trureturing declaration result at revision 5c944556f920f3b2806b458e82866ad0544e7b5b proves the full assertion.",
+      "motivation": "The centered choice of representatives makes the longest arithmetic progression a finite extremum whose value can depend on the geometry of the interval. A formula in terms of the largest prime factor and its cofactor would determine the remaining case of Theorem 1.",
+      "statement": "Let $n$ be a positive even squarefree integer with at least three distinct prime factors. Let $p$ be its largest prime factor and set $d=n/p$. Assume $d<2p$.\n\nConsider the centered reduced residue system\n$$\nR(n)=\\{x\\in\\mathbb{Z} : -n/2+1\\le x\\le n/2,\\ \\gcd(x,n)=1\\}.\n$$\nThe conjecture asserts that the maximum length of an arithmetic progression with positive common difference contained in $R(n)$ is\n$$\n\\left\\lfloor p-\\frac{2p}{d}\\right\\rfloor .\n$$",
+      "title": "Phothila, Thoket and Kanasri’s conjecture on longest centered reduced residue progressions for even squarefree moduli"
+    },
+    "zh": {
+      "contribution": "冻结目标以 IsGreatest 同时要求存在达到所述长度的数列和对所有正公差数列成立的上界，并给出自然数商表达式与原文有理数下取整之间的精确恒等式。",
+      "credit": "Chaninat Phothila、Natthakan Thoket 与 Narakorn Rompurk Kanasri 在 Integers 26（2026）A6 第 14 页提出猜想，在定理 1 证明下界并在例 2(ii) 给出模数 30 的情形。Trureturing 固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 result 声明证明了完整猜想。",
+      "motivation": "在固定的居中代表元区间中，最长等差数列的长度是对所有首项及正整数公差取最大值的问题。由最大素因子及其商给出精确公式，将补齐原论文定理 1 的剩余情形。",
+      "statement": "设 $n$ 为正的偶数且无平方因子，并有至少三个不同的素因子。记 $p$ 为 $n$ 的最大素因子，令 $d=n/p$，并假设 $d<2p$。\n\n居中既约剩余系定义如下。\n$$\nR(n)=\\{x\\in\\mathbb{Z} : -n/2+1\\le x\\le n/2,\\ \\gcd(x,n)=1\\}\n$$\n猜想断言，完全包含于 $R(n)$ 且公差为正的等差数列，其最大长度由下式给出。\n$$\n\\left\\lfloor p-\\frac{2p}{d}\\right\\rfloor\n$$",
+      "title": "Phothila、Thoket 与 Kanasri 关于偶数无平方因子模数的居中既约剩余系最长等差数列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153729-703E-CenteredReducedResidueProgressions",
+  "review_scope": {
+    "boundary_cases": "The prime-factor count prevents zero, one and prime powers and excludes the two-prime even case. The strict threshold selects precisely the conjectural case. The cofactor is positive and the natural quotient formula is nonnegative. Admissible length zero is harmless because a positive length exists.",
+    "correspondence": {
+      "conclusion": "The greatest admissible length is given by IsGreatest, which includes both attainment and an upper bound. The rational floor equality makes the value coincide with the conjectured expression.",
+      "correspondence": "Integer starts, positive integer common differences and natural indices below the length give the same finite progressions as the source. Evenness identifies the centered interval and coprimality is tested for every term.",
+      "definitions": "Equation (2) on page 2 and the even case on page 10 define the centered interval and gcd condition. Pages 2 and 3 define gpf(n) and g(n), and page 4 defines d as the cofactor. Lean gives each object the corresponding explicit definition.",
+      "hypotheses": "Natural n with evenness, squarefreeness and at least three distinct prime factors corresponds exactly to the positive modulus domain. The strict inequality on the cofactor agrees with the conjecture.",
+      "reviewer": "site-review-UfvkwqLN8RvxgpciBi3zSPH6eAYofHPD0TYjUNXV8HA",
+      "scope": "The original article proves the lower bound and the other parameter regime, and leaves this precise short-cofactor equality open. The Trureturing proof covers the entire frozen domain, as confirmed by the fixed result statement.",
+      "source_statement": "The unnumbered conjecture immediately before section 3 on printed page 14 gives g(n) equal to the floor of gpf(n) minus twice gpf(n) divided by d when d is less than twice gpf(n), for the even squarefree case with at least three prime factors."
+    },
+    "dependencies": "The frozen target imports Mathlib and relies on parity, squarefreeness, primeFactors, integer gcd, greatest elements and rational floor. The proposed proof invokes the fixed Trureturing result through the corresponding definitions with the source correction Boolean fixed to false.",
+    "domains": "The modulus and length are natural numbers. The starting point and representatives are integers and positive common differences are expressed by positive naturals. The fraction in the conjectured floor is rational.",
+    "nonvacuity": "Example 2(ii) exhibits n equal to 30 with p equal to 5 and d equal to 6, so all source hypotheses can hold. The centered progression minus 13, minus 7, minus 1 has the conjectured length 3.",
+    "preparer": "site-publication-4ccbe99df21ed3fb91c23937dea15e970253a253",
+    "reviewer": "site-review-UfvkwqLN8RvxgpciBi3zSPH6eAYofHPD0TYjUNXV8HA",
+    "source_sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63",
+    "target_digest": "452560eec1b7c4e7cb22c15bc50c440a7f8e39d1db412e50bf04c2efc2ba04f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chaninat Phothila",
+      "Natthakan Thoket",
+      "Narakorn Rompurk Kanasri"
+    ],
+    "locator": "§2, unnumbered conjecture in the final paragraph before §3, printed and PDF p. 14. Equation (2), printed and PDF p. 2, gives the centered representative interval.",
+    "path": "README.md",
+    "prior_credit": "Phothila, Thoket, and Kanasri proved the lower bound in Theorem 1, equation (3), and gave the instance $n=30$ in Example 2(ii). They posed equality for $d<2p$ on p. 14. Trureturing’s cited theorem proves attainment and the upper bound for every positive common difference on that full domain, together with the floor identity.",
+    "revision": "4ccbe99df21ed3fb91c23937dea15e970253a253",
+    "sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63"
+  },
+  "source_digest": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63",
+  "sources": {
+    "README.md": {
+      "sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef centeredResidue (n : ℕ) (x : ℤ) : Prop :=\n  -((n + 1) / 2 : ℤ) + 1 ≤ x ∧\n    x ≤ -((n + 1) / 2 : ℤ) + n ∧\n    x.gcd n = 1\n\ndef centeredProgressionLength (n s : ℕ) : Prop :=\n  ∃ a : ℤ, ∃ h : ℕ, 0 < h ∧\n    ∀ i : ℕ, i < s → centeredResidue n (a + (i * h : ℕ))\n\ndef centeredLargestPrimeFactor (n : ℕ) : ℕ :=\n  n.primeFactors.sup id\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), Even n → Squarefree n →\n    3 ≤ n.primeFactors.card →\n    n / centeredLargestPrimeFactor n < 2 * centeredLargestPrimeFactor n →\n    let p := centeredLargestPrimeFactor n\n    let d := n / p\n    IsGreatest {s : ℕ | centeredProgressionLength n s} (p - 1 - 2 * p / d) ∧\n      ⌊(p : ℚ) - (2 * p : ℚ) / d⌋ = ((p - 1 - 2 * p / d : ℕ) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "452560eec1b7c4e7cb22c15bc50c440a7f8e39d1db412e50bf04c2efc2ba04f1"
+  },
+  "target_id": "proposition"
+}

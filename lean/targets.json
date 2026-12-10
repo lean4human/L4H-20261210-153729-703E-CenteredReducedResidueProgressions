@@ -24,6 +24,30 @@
           "value": "该公式把对所有首项和正公差取最大值的问题，化为由最大素因子及其对应的商求值。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime-factor count prevents zero, one and prime powers and excludes the two-prime even case. The strict threshold selects precisely the conjectural case. The cofactor is positive and the natural quotient formula is nonnegative. Admissible length zero is harmless because a positive length exists.",
+        "correspondence": {
+          "conclusion": "The greatest admissible length is given by IsGreatest, which includes both attainment and an upper bound. The rational floor equality makes the value coincide with the conjectured expression.",
+          "correspondence": "Integer starts, positive integer common differences and natural indices below the length give the same finite progressions as the source. Evenness identifies the centered interval and coprimality is tested for every term.",
+          "definitions": "Equation (2) on page 2 and the even case on page 10 define the centered interval and gcd condition. Pages 2 and 3 define gpf(n) and g(n), and page 4 defines d as the cofactor. Lean gives each object the corresponding explicit definition.",
+          "hypotheses": "Natural n with evenness, squarefreeness and at least three distinct prime factors corresponds exactly to the positive modulus domain. The strict inequality on the cofactor agrees with the conjecture.",
+          "reviewer": "site-review-UfvkwqLN8RvxgpciBi3zSPH6eAYofHPD0TYjUNXV8HA",
+          "scope": "The original article proves the lower bound and the other parameter regime, and leaves this precise short-cofactor equality open. The Trureturing proof covers the entire frozen domain, as confirmed by the fixed result statement.",
+          "source_statement": "The unnumbered conjecture immediately before section 3 on printed page 14 gives g(n) equal to the floor of gpf(n) minus twice gpf(n) divided by d when d is less than twice gpf(n), for the even squarefree case with at least three prime factors."
+        },
+        "dependencies": "The frozen target imports Mathlib and relies on parity, squarefreeness, primeFactors, integer gcd, greatest elements and rational floor. The proposed proof invokes the fixed Trureturing result through the corresponding definitions with the source correction Boolean fixed to false.",
+        "domains": "The modulus and length are natural numbers. The starting point and representatives are integers and positive common differences are expressed by positive naturals. The fraction in the conjectured floor is rational.",
+        "evidence": {
+          "audit_sha256": "712d30b49107b042e1e1fdb0677406568b26450ef08e336974030fb53a622152",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0fadef81aba6c020cf6c93f9a3692b8d9f13e2abc0fc5ba0d3e8b75c60e31254"
+        },
+        "nonvacuity": "Example 2(ii) exhibits n equal to 30 with p equal to 5 and d equal to 6, so all source hypotheses can hold. The centered progression minus 13, minus 7, minus 1 has the conjectured length 3.",
+        "preparer": "site-publication-4ccbe99df21ed3fb91c23937dea15e970253a253",
+        "reviewer": "site-review-UfvkwqLN8RvxgpciBi3zSPH6eAYofHPD0TYjUNXV8HA",
+        "source_sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63",
+        "target_digest": "452560eec1b7c4e7cb22c15bc50c440a7f8e39d1db412e50bf04c2efc2ba04f1"
+      },
       "source": {
         "authors": [
           "Chaninat Phothila",
@@ -36,7 +60,7 @@
         "revision": "4ccbe99df21ed3fb91c23937dea15e970253a253",
         "sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "452560eec1b7c4e7cb22c15bc50c440a7f8e39d1db412e50bf04c2efc2ba04f1"
     }
   }

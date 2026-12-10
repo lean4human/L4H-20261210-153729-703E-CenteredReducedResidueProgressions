@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153729-703E-CenteredReducedResidueProgressions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive even squarefree integer with at least three distinct prime factors. Let $p$ be its largest prime factor and set $d=n/p$. Assume $d<2p$.\n\nConsider the centered reduced residue system\n$$\nR(n)=\\{x\\in\\mathbb{Z} : -n/2+1\\le x\\le n/2,\\ \\gcd(x,n)=1\\}.\n$$\nThe conjecture asserts that the maximum length of an arithmetic progression with positive common difference contained in $R(n)$ is\n$$\n\\left\\lfloor p-\\frac{2p}{d}\\right\\rfloor .\n$$",
+          "title": "Phothila, Thoket and Kanasri’s conjecture on longest centered reduced residue progressions for even squarefree moduli",
+          "value": "The formula reduces the maximum over starting points and positive common differences to a calculation from the largest prime factor and its cofactor."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正的偶数且无平方因子，并有至少三个不同的素因子。记 $p$ 为 $n$ 的最大素因子，令 $d=n/p$，并假设 $d<2p$。\n\n居中既约剩余系定义如下。\n$$\nR(n)=\\{x\\in\\mathbb{Z} : -n/2+1\\le x\\le n/2,\\ \\gcd(x,n)=1\\}\n$$\n猜想断言，完全包含于 $R(n)$ 且公差为正的等差数列，其最大长度由下式给出。\n$$\n\\left\\lfloor p-\\frac{2p}{d}\\right\\rfloor\n$$",
+          "title": "Phothila、Thoket 与 Kanasri 关于偶数无平方因子模数的居中既约剩余系最长等差数列的猜想",
+          "value": "该公式把对所有首项和正公差取最大值的问题，化为由最大素因子及其对应的商求值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chaninat Phothila",
+          "Natthakan Thoket",
+          "Narakorn Rompurk Kanasri"
+        ],
+        "locator": "§2, unnumbered conjecture in the final paragraph before §3, printed and PDF p. 14. Equation (2), printed and PDF p. 2, gives the centered representative interval.",
+        "path": "README.md",
+        "prior_credit": "Phothila, Thoket, and Kanasri proved the lower bound in Theorem 1, equation (3), and gave the instance $n=30$ in Example 2(ii). They posed equality for $d<2p$ on p. 14. Trureturing’s cited theorem proves attainment and the upper bound for every positive common difference on that full domain, together with the floor identity.",
+        "revision": "4ccbe99df21ed3fb91c23937dea15e970253a253",
+        "sha256": "21a95553006d11b8434f6b7d285a0803fad07c240759e3197b06fae98743ee63"
+      },
+      "state": "preparing",
+      "target_digest": "452560eec1b7c4e7cb22c15bc50c440a7f8e39d1db412e50bf04c2efc2ba04f1"
+    }
+  }
 }
